@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Exportación Internacional | Fralo Global</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="css/styles.css?v=20261202_01" />
+</head>
+<body class="subpage-body">
+  <!-- =====================================================================
+       Capa atmosférica global: Hojas cayendo sin fin
+       ===================================================================== -->
+  <div class="global-leaves-viewport" id="globalLeavesViewport" aria-hidden="true">
+    <div class="leaves-layer leaves-far" id="globalLeavesFar"></div>
+    <div class="leaves-layer leaves-mid" id="globalLeavesMid"></div>
+    <div class="leaves-layer leaves-near" id="globalLeavesNear"></div>
+  </div>
+
+  <!-- =====================================================================
+       BARRA DE NAVEGACIÓN FLOTANTE INTELIGENTE
+       ===================================================================== -->
+  <nav class="nav-island-bar" id="mainNavBar" aria-label="Navegación principal">
+    <div class="nav-island-container">
+
+      <!-- 1. Inicio / Logo Fralo -->
+      <a href="index.html#nosotros" class="nav-brand-link" id="navBrandLink" aria-label="Inicio Fralo Global" title="Inicio Fralo Global">
+        <img
+          src="assets/logos/Logo completo azul oscuro.png"
+          alt="Fralo Global Logo"
+          class="nav-brand-logo"
+        />
+      </a>
+
+      <!-- 2. Enlaces de navegación -->
+      <div class="nav-links-wrap" id="navLinksWrap">
+        <a href="index.html#frutas" class="nav-link">Nuestras Frutas</a>
+        <a href="index.html#mueve" class="nav-link">Nuestros Pilares</a>
+
+        <!-- Líneas de comercialización (Dropdown) -->
+        <div class="nav-dropdown" id="navDropdownLineas">
+          <button
+            class="nav-link nav-link--dropdown"
+            id="navDropdownBtn"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Líneas de comercialización</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="navDropdownMenu" role="menu" aria-label="Líneas de comercialización">
+            <div class="nav-dropdown-inner">
+
+              <!-- 1. Almacenes de Cadena (B2B) -->
+              <a href="supermercados.html" class="nav-dropdown-item" role="menuitem">
+                <div class="nav-dropdown-fruit-badge">
+                  <img src="assets/images/fruits/showcase/pina-whole.png" alt="Piña" class="nav-dropdown-fruit-img" loading="lazy" />
+                </div>
+                <div class="nav-dropdown-texts">
+                  <span class="nav-dropdown-title">Almacenes de Cadena (B2B)</span>
+                  <span class="nav-dropdown-desc">Quiero ser aliado de Fralo</span>
+                </div>
+              </a>
+
+              <!-- 2. Packs para el Hogar -->
+              <a href="packs.html" class="nav-dropdown-item" role="menuitem">
+                <div class="nav-dropdown-fruit-badge">
+                  <img src="assets/images/fruits/showcase/papaya-whole.png" alt="Papaya" class="nav-dropdown-fruit-img" loading="lazy" />
+                </div>
+                <div class="nav-dropdown-texts">
+                  <span class="nav-dropdown-title">Packs para el Hogar</span>
+                  <span class="nav-dropdown-desc">Fruta fresca seleccionada para familias</span>
+                </div>
+              </a>
+
+              <!-- Sé nuestro proveedor -->
+              <a
+                href="agricultores.html"
+                class="nav-dropdown-item"
+                role="menuitem"
+              >
+                <div class="nav-dropdown-fruit-badge">
+                  <img src="assets/images/fruits/showcase/banano-whole.png" alt="Bananos" class="nav-dropdown-fruit-img" loading="lazy" />
+                </div>
+                <div class="nav-dropdown-texts">
+                  <span class="nav-dropdown-title">Sé nuestro proveedor</span>
+                  <span class="nav-dropdown-desc">Trabajemos juntos de la mano</span>
+                </div>
+              </a>
+
+              <!-- 3. Exportación Internacional -->
+              <a href="exportacion.html" class="nav-dropdown-item" role="menuitem" aria-current="page">
+                <div class="nav-dropdown-fruit-badge">
+                  <img src="assets/images/fruits/showcase/sandia-whole.png" alt="Sandía" class="nav-dropdown-fruit-img" loading="lazy" />
+                </div>
+                <div class="nav-dropdown-texts">
+                  <span class="nav-dropdown-title">Exportación Internacional</span>
+                  <span class="nav-dropdown-desc">Fruta colombiana para el mundo</span>
+                </div>
+              </a>
+
+              <!-- 4. Fruta Liofilizada -->
+              <a href="index.html#lineas-negocio" class="nav-dropdown-item" role="menuitem">
+                <div class="nav-dropdown-fruit-badge">
+                  <img src="assets/images/fruits/showcase/mango-whole.png" alt="Mango" class="nav-dropdown-fruit-img" loading="lazy" />
+                </div>
+                <div class="nav-dropdown-texts">
+                  <span class="nav-dropdown-title">Fruta Liofilizada</span>
+                  <span class="nav-dropdown-desc">Snacks saludables 100% naturales</span>
+                </div>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+        <a href="index.html#boletin" class="nav-link">Boletín</a>
+      </div>
+
+      <!-- Botón Móvil -->
+      <div class="nav-actions">
+        <button
+          class="nav-mobile-toggle"
+          id="navMobileToggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <span class="nav-hamburger-bar"></span>
+          <span class="nav-hamburger-bar"></span>
+          <span class="nav-hamburger-bar"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Menú desplegable Móvil -->
+    <div class="nav-mobile-drawer" id="navMobileDrawer" aria-hidden="true">
+      <div class="nav-mobile-inner">
+        <a href="index.html#nosotros" class="nav-mobile-link nav-mobile-link--brand">
+          <img src="assets/logos/Simbolo azul oscuro.png" alt="" class="nav-mobile-logo-icon" />
+          <span>Inicio · Conoce a Fralo</span>
+        </a>
+
+        <a href="index.html#frutas" class="nav-mobile-link">Nuestras Frutas</a>
+        <a href="index.html#mueve" class="nav-mobile-link">Nuestros Pilares</a>
+
+        <div class="nav-mobile-group">
+          <span class="nav-mobile-group-title">Líneas de comercialización</span>
+          <a href="supermercados.html" class="nav-mobile-sublink">
+            <img src="assets/images/fruits/showcase/pina-whole.png" alt="" class="nav-mobile-fruit-icon" />
+            <span>Almacenes de Cadena (B2B)</span>
+          </a>
+          <a href="packs.html" class="nav-mobile-sublink">
+            <img src="assets/images/fruits/showcase/papaya-whole.png" alt="" class="nav-mobile-fruit-icon" />
+            <span>Packs para el Hogar</span>
+          </a>
+          <a href="agricultores.html" class="nav-mobile-sublink">
+            <img src="assets/images/fruits/showcase/banano-whole.png" alt="" class="nav-mobile-fruit-icon" />
+            <span>Sé nuestro proveedor</span>
+          </a>
+          <a href="exportacion.html" class="nav-mobile-sublink" aria-current="page">
+            <img src="assets/images/fruits/showcase/sandia-whole.png" alt="" class="nav-mobile-fruit-icon" />
+            <span>Exportación Internacional</span>
+          </a>
+          <a href="index.html#lineas-negocio" class="nav-mobile-sublink">
+            <img src="assets/images/fruits/showcase/mango-whole.png" alt="" class="nav-mobile-fruit-icon" />
+            <span>Fruta Liofilizada</span>
+          </a>
+        </div>
+
+        <a href="index.html#boletin" class="nav-mobile-link">Boletín</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         1. HERO: EXPORTACIÓN (Despliegue visual estilo tarjeta)
+         ===================================================================== -->
+    <section class="b2b-hero b2b-hero--showcase" aria-labelledby="exportHeroTitle">
+      <div
+        class="b2b-hero__bg"
+        style="background-image: url('assets/images/lineas/linea-exportacion.jpg');"
+        aria-hidden="true"
+      ></div>
+      <div class="showcase-scrim showcase-scrim--left" aria-hidden="true"></div>
+      <div class="showcase-scrim showcase-scrim--bottom" aria-hidden="true"></div>
+      <div class="showcase-scrim showcase-scrim--top" aria-hidden="true"></div>
+
+      <div class="b2b-container">
+        <div class="b2b-hero__showcase-content">
+          <div class="b2b-hero__top-bar">
+            <a href="index.html#lineas-negocio" class="b2b-back-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Volver al inicio</span>
+            </a>
+            <span class="b2b-eyebrow">
+              <span class="b2b-eyebrow__dot" aria-hidden="true"></span>
+              <span>Exportación · Global Exports</span>
+            </span>
+          </div>
+
+          <h1 class="b2b-hero__title" id="exportHeroTitle">
+            Fruta colombiana<br />
+            Para el mundo
+          </h1>
+
+          <p class="b2b-hero__lead">
+            Del campo colombiano al destino que tú elijas.
+          </p>
+
+          <div class="b2b-hero__copy">
+            <p>
+              En Fralo Global llevamos lo mejor de la fruta colombiana más allá de nuestras fronteras. Contamos con fincas certificadas para la exportación y llevamos la fruta al destino que quieras: Centroamérica, Europa, Asia y Estados Unidos. Si buscas un aliado colombiano serio, cercano y con ganas de crecer contigo, hablemos.
+            </p>
+          </div>
+
+          <div class="b2b-hero__actions">
+            <a href="#propuesta-exportacion" class="b2b-btn b2b-btn--primary">
+              <span>Quiero importar con Fralo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. POR QUÉ IMPORTAR CON FRALO
+         ===================================================================== -->
+    <section class="b2b-section b2b-section--soft" aria-labelledby="exportReasonsTitle">
+      <div class="b2b-container">
+        <div class="b2b-section-head">
+          <h2 class="b2b-section-title" id="exportReasonsTitle">Por qué importar con Fralo</h2>
+          <p class="b2b-section-subtitle">
+            Respaldo legal, fincas certificadas y logística internacional<br />
+            diseñada para llevar fruta fresca a tu mercado.
+          </p>
+        </div>
+
+        <div class="b2b-reasons-grid">
+          <article class="b2b-reason-card">
+            <span class="b2b-reason-num">01</span>
+            <h3 class="b2b-reason-title">Fincas certificadas</h3>
+            <p class="b2b-reason-desc">
+              Fincas certificadas para exportación, con respaldo legal en Colombia.
+            </p>
+          </article>
+
+          <article class="b2b-reason-card">
+            <span class="b2b-reason-num">02</span>
+            <h3 class="b2b-reason-title">Alcance internacional</h3>
+            <p class="b2b-reason-desc">
+              Llegamos a donde tú nos pidas: Centroamérica, Europa, Asia y Estados Unidos.
+            </p>
+          </article>
+
+          <article class="b2b-reason-card">
+            <span class="b2b-reason-num">03</span>
+            <h3 class="b2b-reason-title">Trazabilidad completa</h3>
+            <p class="b2b-reason-desc">
+              Trazabilidad desde la finca hasta el destino.
+            </p>
+          </article>
+
+          <article class="b2b-reason-card">
+            <span class="b2b-reason-num">04</span>
+            <h3 class="b2b-reason-title">Calidad constante</h3>
+            <p class="b2b-reason-desc">
+              Calidad constante, con fruta seleccionada con cuidado.
+            </p>
+          </article>
+
+          <article class="b2b-reason-card">
+            <span class="b2b-reason-num">05</span>
+            <h3 class="b2b-reason-title">Trato directo</h3>
+            <p class="b2b-reason-desc">
+              Trato directo y cumplimiento en cada negociación.
+            </p>
+          </article>
+
+          <article class="b2b-reason-card">
+            <span class="b2b-reason-num">06</span>
+            <h3 class="b2b-reason-title">Crecimiento conjunto</h3>
+            <p class="b2b-reason-desc">
+              Relaciones de largo plazo, con visión de crecimiento conjunto.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FRUTA DE VOCACIÓN EXPORTADORA
+         ===================================================================== -->
+    <section class="b2b-section" aria-labelledby="exportFruitsTitle">
+      <div class="b2b-container">
+        <div class="b2b-fruits-box">
+          <h2 class="b2b-section-title" id="exportFruitsTitle">Fruta de vocación exportadora</h2>
+          <p class="b2b-section-subtitle">
+            Variedades seleccionadas por su firmeza, sabor y resistencia para llegar en óptimas condiciones a mercados internacionales.
+          </p>
+
+          <div class="b2b-export-fruits-grid">
+            <article class="b2b-export-fruit-card">
+              <div class="b2b-export-fruit-card__media">
+                <img src="assets/images/fruits/showcase/pina-whole.png" alt="Piña Oro Miel y Costa Rica" loading="lazy" />
+              </div>
+              <span class="b2b-export-fruit-card__tag">Origen · Quindío</span>
+              <h3 class="b2b-export-fruit-card__title">Piña (Oro Miel y Costa Rica)</h3>
+              <p class="b2b-export-fruit-card__desc">
+                Nuestra fruta insignia, de Quindío. Dulzura natural, aroma intenso y excelente presencia para exportación.
+              </p>
+            </article>
+
+            <article class="b2b-export-fruit-card">
+              <div class="b2b-export-fruit-card__media">
+                <img src="assets/images/fruits/showcase/mango-whole.png" alt="Mango Keitt" loading="lazy" />
+              </div>
+              <span class="b2b-export-fruit-card__tag">Calidad Premium</span>
+              <h3 class="b2b-export-fruit-card__title">Mango Keitt</h3>
+              <p class="b2b-export-fruit-card__desc">
+                Firme, resistente al transporte y de calidad premium, con pulpa jugosa y gran rendimiento comercial.
+              </p>
+            </article>
+
+            <article class="b2b-export-fruit-card">
+              <div class="b2b-export-fruit-card__media">
+                <img src="assets/images/fruits/pilar-aguacate.png" alt="Aguacate Semil" loading="lazy" />
+              </div>
+              <span class="b2b-export-fruit-card__tag">Gran Tamaño</span>
+              <h3 class="b2b-export-fruit-card__title">Aguacate Semil</h3>
+              <p class="b2b-export-fruit-card__desc">
+                De gran tamaño y buen rendimiento por pieza, ideal para importadores y distribuidores exigentes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. BANNER DESTINOS DE EXPORTACIÓN
+         ===================================================================== -->
+    <section class="b2b-section b2b-section--soft" aria-labelledby="exportDestinationsTitle">
+      <div class="b2b-container">
+        <div class="b2b-experience-banner">
+          <div class="b2b-experience-inner">
+            <h2 class="b2b-experience-title" id="exportDestinationsTitle">Del campo colombiano al destino que tú elijas</h2>
+            <p>
+              Coordinamos embarques con fincas certificadas, cumplimiento fitosanitario y trazabilidad completa desde el origen hasta tu puerto o aeropuerto de destino.
+            </p>
+
+            <div class="b2b-destinations-strip" aria-label="Regiones de destino">
+              <span class="b2b-destination-pill">Centroamérica</span>
+              <span class="b2b-destination-pill">Europa</span>
+              <span class="b2b-destination-pill">Asia</span>
+              <span class="b2b-destination-pill">Estados Unidos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FORMULARIO PARA IMPORTADORES INTERNACIONALES
+         ===================================================================== -->
+    <section class="b2b-section" id="propuesta-exportacion" aria-labelledby="exportWorkTogetherTitle">
+      <div class="b2b-container">
+        <div class="b2b-proposal-grid">
+
+          <div class="b2b-proposal-intro">
+            <h2 id="exportWorkTogetherTitle">Llevemos fruta colombiana a tu país</h2>
+            <p>
+              Cuéntanos tu país y puerto de destino, las frutas que deseas importar y el volumen estimado de tu operación. Nuestro equipo de comercio exterior preparará una propuesta a la medida.
+            </p>
+
+            <div class="b2b-steps-list">
+              <div class="b2b-step-item">
+                <span class="b2b-step-badge">1</span>
+                <p><strong>Definimos requerimientos:</strong> fruta, variedad, calibres y normativa del país de destino.</p>
+              </div>
+              <div class="b2b-step-item">
+                <span class="b2b-step-badge">2</span>
+                <p><strong>Estructuramos la oferta:</strong> cotización según modalidad aérea o marítima, empaque y frecuencia.</p>
+              </div>
+              <div class="b2b-step-item">
+                <span class="b2b-step-badge">3</span>
+                <p><strong>Despacho con trazabilidad:</strong> coordinación de cadena de frío, certificación y seguimiento hasta destino.</p>
+              </div>
+            </div>
+
+            <div class="b2b-alt-wa-card">
+              <h3>¿Prefieres contacto directo internacional?</h3>
+              <p>Escríbenos directamente a nuestra línea comercial de exportación por WhatsApp.</p>
+              <a
+                href="https://wa.me/573126673737?text=Hola%20Fralo%20Global,%20estoy%20interesado%20en%20importar%20fruta%20colombiana%20y%20quiero%20recibir%20informaci%C3%B3n%20comercial."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b2b-btn b2b-btn--wa"
+              >
+                <span>Hablar por WhatsApp comercial</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="b2b-form-card">
+            <h3 class="b2b-form-card__title">Solicitar cotización de exportación</h3>
+            <p class="b2b-form-card__sub">Completa los datos de tu empresa importadora y destino para contactarte.</p>
+
+            <form id="exportProposalForm">
+              <div class="b2b-form-grid">
+
+                <div class="b2b-field">
+                  <label for="expEmpresa">Empresa / Importadora *</label>
+                  <input type="text" id="expEmpresa" name="empresa" placeholder="Ej. Fresh Imports Europe" required />
+                </div>
+
+                <div class="b2b-field">
+                  <label for="expContacto">Nombre y apellido *</label>
+                  <input type="text" id="expContacto" name="contacto" placeholder="Ej. Carlos Mendoza" required />
+                </div>
+
+                <div class="b2b-form-row-3">
+                  <div class="b2b-field">
+                    <label for="expPais">País de destino *</label>
+                    <input type="text" id="expPais" name="pais" placeholder="Ej. España / EE. UU." required />
+                  </div>
+
+                  <div class="b2b-field">
+                    <label for="expPuerto">Ciudad o puerto *</label>
+                    <input type="text" id="expPuerto" name="puerto" placeholder="Ej. Miami / Rotterdam" required />
+                  </div>
+
+                  <div class="b2b-field">
+                    <label for="expModalidad">Modalidad *</label>
+                    <input type="text" id="expModalidad" name="modalidad" placeholder="Ej. Marítimo / Aéreo" required />
+                  </div>
+                </div>
+
+                <div class="b2b-field b2b-field--full">
+                  <label for="expFrutas">Frutas y volumen estimado *</label>
+                  <input type="text" id="expFrutas" name="frutas" placeholder="Ej. Piña Oro Miel y Mango Keitt · 1 contenedor semanal" required />
+                </div>
+
+                <div class="b2b-field">
+                  <label for="expCorreo">Correo corporativo *</label>
+                  <input type="email" id="expCorreo" name="correo" placeholder="imports@company.com" required />
+                </div>
+
+                <div class="b2b-field">
+                  <label for="expTelefono">Teléfono o WhatsApp (con indicativo) *</label>
+                  <input type="tel" id="expTelefono" name="telefono" placeholder="+1 305 000 0000" required />
+                </div>
+
+                <div class="b2b-field b2b-field--full">
+                  <label for="expMensaje">Requerimientos fitosanitarios o mensaje adicional (opcional)</label>
+                  <textarea id="expMensaje" name="mensaje" rows="3" placeholder="Indícanos incoterms de interés (FOB/CIF), calibres o certificados requeridos"></textarea>
+                </div>
+
+              </div>
+
+              <label class="b2b-consent" for="expConsent">
+                <input type="checkbox" id="expConsent" required />
+                <span>
+                  Autorizo el tratamiento de mis datos personales por parte de Fralo Global S.A.S. para gestionar esta solicitud de exportación.
+                </span>
+              </label>
+
+              <button type="submit" class="b2b-btn b2b-btn--primary b2b-form-submit">
+                <span>Enviar solicitud de exportación</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <div class="b2b-form-confirm" id="expFormConfirm" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA (FOOTER)
+       ===================================================================== -->
+  <footer class="site-footer" id="contacto" aria-label="Pie de página Fralo Global">
+    <div class="footer-bg-pattern" aria-hidden="true"></div>
+
+    <div class="footer-container">
+      <div class="footer-grid">
+
+        <div class="footer-col footer-col-brand">
+          <a href="index.html#hero" class="footer-brand-link" aria-label="Volver al inicio de Fralo Global">
+            <img
+              src="assets/logos/Logo completo blanco.png"
+              alt="Fralo Global Logo"
+              class="footer-logo"
+              loading="lazy"
+            />
+          </a>
+          <p class="footer-tagline">
+            Exportación y comercialización de fruta fresca colombiana. Conectamos la riqueza de nuestros campos con clientes en Colombia y el mundo bajo estándares de calidad, transparencia y comercio justo.
+          </p>
+          <div class="footer-badge-origin">
+            <span class="badge-origin-dot"></span>
+            <span>Ibagué, Tolima · Colombia 🇨🇴</span>
+          </div>
+        </div>
+
+        <div class="footer-col footer-col-nav">
+          <h4 class="footer-heading">Navegación</h4>
+          <ul class="footer-nav-list">
+            <li>
+              <a href="index.html#hero" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#lineas-negocio" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Líneas de Negocio</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#nosotros" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Nosotros &amp; Cosecha</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#esencia" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Nuestra Esencia</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#frutas" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Nuestras frutas</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#mueve" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Lo que nos mueve</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#boletin" class="footer-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Boletín</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-contact">
+          <h4 class="footer-heading">Contacto &amp; Redes</h4>
+          <ul class="footer-contact-list">
+            <li class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-detail">
+                <span class="contact-label">Correo electrónico</span>
+                <a href="mailto:fraloglobal@gmail.com" class="contact-link" title="Enviar correo a Fralo Global">
+                  fraloglobal@gmail.com
+                </a>
+              </div>
+            </li>
+
+            <li class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="contact-detail">
+                <span class="contact-label">WhatsApp / Línea comercial</span>
+                <a href="https://wa.me/573126673737" target="_blank" rel="noopener noreferrer" class="contact-link" title="Escribir al WhatsApp de Fralo Global">
+                  +57 312 667 3737
+                </a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="footer-social-block">
+            <span class="contact-label">Síguenos en Redes</span>
+            <div class="footer-social-grid">
+              <a
+                href="https://www.instagram.com/fraloglobal?fqnt=aWZoM2hrOHFhNTYy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn footer-social-btn--instagram"
+                aria-label="Instagram de Fralo Global"
+                title="Instagram: @fraloglobal"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram</span>
+              </a>
+
+              <a
+                href="https://www.facebook.com/share/14vFr63MbQZ/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn footer-social-btn--facebook"
+                aria-label="Facebook de Fralo Global"
+                title="Facebook: Fraloglobal"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                <span>Facebook</span>
+              </a>
+
+              <a
+                href="https://www.tiktok.com/@fraloglobal?_r=1&_t=ZS-9BXWMKcVaCq"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn footer-social-btn--tiktok"
+                aria-label="TikTok de Fralo Global"
+                title="TikTok: @fraloglobal"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.32 0 .62.06.9.16V9.45a6.33 6.33 0 0 0-.9-.06 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V9a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.01-.43z"></path>
+                </svg>
+                <span>TikTok</span>
+              </a>
+
+              <a
+                href="https://wa.me/573126673737"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn footer-social-btn--whatsapp"
+                aria-label="WhatsApp de Fralo Global"
+                title="WhatsApp: +57 312 667 3737"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.04c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.15.11-3.32-.78-2.47-1.02-4.06-3.55-4.18-3.71-.12-.16-1-1.33-1-2.54 0-1.21.63-1.8.85-2.05.22-.25.49-.31.65-.31.16 0 .33.01.47.01.15 0 .36-.06.56.42.21.5.72 1.76.78 1.89.06.13.1.28.02.44-.08.16-.12.26-.24.4-.12.14-.26.31-.37.42-.12.12-.25.25-.11.49.14.24.63 1.04 1.35 1.68.93.83 1.71 1.09 1.95 1.21.24.12.38.1.52-.06.14-.16.61-.71.77-.95.16-.24.33-.2.55-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.25z"></path>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; <span id="currentYear">2026</span> Fralo Global S.A.S. Todos los derechos reservados.
+        </p>
+
+        <a
+          href="https://orbitagencia.com"
+          target="_blank"
+          rel="noopener"
+          class="footer__agency-btn"
+          aria-label="Visitar sitio web de Órbita Agencia"
+        >
+          <span>Diseñado y desarrollado por</span>
+          <strong>Órbita Agencia</strong>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       WIDGET FLOTANTE WHATSAPP CON ATLAS
+       ===================================================================== -->
+  <aside class="atlas-wa-widget" id="atlasWaWidget" aria-label="Contacto por WhatsApp con Atlas">
+    <div class="atlas-wa-bubble" id="atlasWaBubble" role="dialog" aria-live="polite">
+      <button class="atlas-wa-bubble__close" id="atlasWaBubbleClose" type="button" aria-label="Cerrar mensaje">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="atlas-wa-bubble__header">
+        <div class="atlas-wa-bubble__avatar">
+          <img src="assets/images/atlas-idle.png?v=20261119_08" alt="Atlas" />
+          <span class="atlas-wa-status-dot" aria-hidden="true"></span>
+        </div>
+        <div class="atlas-wa-bubble__info">
+          <div class="atlas-wa-bubble__name">Atlas</div>
+          <div class="atlas-wa-bubble__status">🟢 En línea ahora</div>
+        </div>
+      </div>
+
+      <div class="atlas-wa-bubble__body">
+        <p class="atlas-wa-bubble__text">
+          ¡Guau! 🐾 Mi nombre es <strong>Atlas</strong> y estoy listo para ayudarte con tu pedido o resolver cualquier duda que tengas.
+        </p>
+      </div>
+
+      <div class="atlas-wa-bubble__footer">
+        <a
+          href="https://wa.me/573126673737?text=¡Hola%20Fralo%20Global!%20Estaba%20en%20su%20página%20web%20y%20me%20gustaría%20hablar%20con%20un%20asesor."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="atlas-wa-bubble__btn"
+          id="atlasWaChatBtn"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.04c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.15.11-3.32-.78-2.47-1.02-4.06-3.55-4.18-3.71-.12-.16-1-1.33-1-2.54 0-1.21.63-1.8.85-2.05.22-.25.49-.31.65-.31.16 0 .33.01.47.01.15 0 .36-.06.56.42.21.5.72 1.76.78 1.89.06.13.1.28.02.44-.08.16-.12.26-.24.4-.12.14-.26.31-.37.42-.12.12-.25.25-.11.49.14.24.63 1.04 1.35 1.68.93.83 1.71 1.09 1.95 1.21.24.12.38.1.52-.06.14-.16.61-.71.77-.95.16-.24.33-.2.55-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.25z"></path>
+          </svg>
+          <span>Chatear por WhatsApp</span>
+        </a>
+        <div class="atlas-wa-bubble__brand">
+          <img src="assets/logos/Simbolo azul oscuro.png" alt="Fralo" class="atlas-wa-brand-icon" />
+          <span>Fralo Global</span>
+        </div>
+      </div>
+
+      <div class="atlas-wa-bubble__tail" aria-hidden="true"></div>
+    </div>
+
+    <a
+      href="https://wa.me/573126673737?text=¡Hola%20Fralo%20Global!%20Estaba%20en%20su%20página%20web%20y%20me%20gustaría%20hablar%20con%20un%20asesor."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="atlas-wa-trigger"
+      id="atlasWaTrigger"
+      aria-label="Abrir chat de WhatsApp de Fralo Global"
+    >
+      <div class="atlas-character-wrap" id="atlasCharacterWrap">
+        <div class="atlas-character-tail" id="atlasCharacterTail" aria-hidden="true"></div>
+        <div
+          class="atlas-character-sprite"
+          id="atlasCharacterSprite"
+          role="img"
+          aria-label="Atlas, mascota de Fralo Global"
+        ></div>
+      </div>
+
+      <div class="atlas-wa-pill">
+        <div class="atlas-wa-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.04c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.15.11-3.32-.78-2.47-1.02-4.06-3.55-4.18-3.71-.12-.16-1-1.33-1-2.54 0-1.21.63-1.8.85-2.05.22-.25.49-.31.65-.31.16 0 .33.01.47.01.15 0 .36-.06.56.42.21.5.72 1.76.78 1.89.06.13.1.28.02.44-.08.16-.12.26-.24.4-.12.14-.26.31-.37.42-.12.12-.25.25-.11.49.14.24.63 1.04 1.35 1.68.93.83 1.71 1.09 1.95 1.21.24.12.38.1.52-.06.14-.16.61-.71.77-.95.16-.24.33-.2.55-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.25z"></path>
+          </svg>
+        </div>
+        <span class="atlas-wa-pill-text">¿Hablamos?</span>
+      </div>
+
+      <span class="atlas-wa-pulse" aria-hidden="true"></span>
+    </a>
+  </aside>
+
+  <script src="js/main.js?v=20261201_05"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('exportProposalForm');
+      const confirmBox = document.getElementById('expFormConfirm');
+      if (!form || !confirmBox) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const empresa = document.getElementById('expEmpresa').value.trim();
+        const contacto = document.getElementById('expContacto').value.trim();
+        const pais = document.getElementById('expPais').value.trim();
+        const puerto = document.getElementById('expPuerto').value.trim();
+        const modalidad = document.getElementById('expModalidad').value.trim();
+        const frutas = document.getElementById('expFrutas').value.trim();
+
+        const waMsg = encodeURIComponent(
+          `Hola Fralo Global, soy ${contacto} de ${empresa} (${puerto}, ${pais} · modalidad ${modalidad}). ` +
+          `Deseo cotización de exportación para: ${frutas}.`
+        );
+
+        confirmBox.innerHTML =
+          `<strong>¡Solicitud de exportación recibida!</strong> Gracias, ${contacto}. ` +
+          `Hemos registrado tu solicitud para <strong>${empresa}</strong> (${pais}). ` +
+          `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+          `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+          `Enviar resumen directo por WhatsApp internacional →</a>`;
+        confirmBox.classList.add('is-visible');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

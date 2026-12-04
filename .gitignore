@@ -1,0 +1,18 @@
+.DS_Store
+node_modules/
+.vercel/
+
+# Scripts temporales de procesamiento local
+*.swift
+
+# Archivos temporales de exportación / descarga (no son parte del sitio web)
+descargas.html
+export-hero-4k.html
+fralo-logo-animado-*.mp4
+fralo-logo-animado-*.mov
+fralo-portada-4k.*
+
+# Imágenes crudas sin uso (>10MB)
+assets/images/lineas/fruta_2_user.png
+assets/images/lineas/fruta_liofilizada_user.png
+assets/images/3 cajas.png
