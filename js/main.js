@@ -1551,8 +1551,11 @@
     }
   ];
 
-  // Precarga silenciosa en memoria de todos los activos para eliminar parpadeos de red
+  const IS_MOBILE_DEVICE = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
+
+  // Precarga silenciosa en memoria solo en escritorio (en smartphones cargamos bajo demanda para cuidar la RAM de Safari iOS)
   function preloadShowcaseAssets() {
+    if (IS_MOBILE_DEVICE) return;
     FRUTAS_CATALOG.forEach((fruit) => {
       const imgWhole = new Image();
       imgWhole.src = fruit.image;
@@ -2953,31 +2956,38 @@
     initSmartNavbar();
     // Inicializar widget interactivo de Atlas
     initAtlasWhatsAppWidget();
-    const allAssetUrls = [
-      'assets/images/hero-pedestal-bg.jpg?v=20261031_09',
-      'assets/logos/Sticker Coral.png',
-      'assets/images/fruits/hoja-1.png',
-      'assets/images/fruits/hoja-2.png',
-      'assets/images/ramas-arbol-frutal.png',
-      'assets/images/caja-fralo-vacia.png?v=20261202_02',
-      'assets/images/caja-fralo-front.png?v=20261202_02',
-      'assets/logos/Logo completo blanco.png',
-      'assets/images/fruits/arbusto-realista.png',
-      'assets/images/fruits/bodegon-platano.png?v=20261104_14',
-      'assets/images/fruits/pilar-aguacate.png',
-      'assets/images/fruits/bodegon-limon.png',
-      'assets/images/fruits/pilar-guayaba.png',
-      'assets/images/fruits/bodegon-aguacate.png',
-      'assets/images/fruits/bodegon-guayaba.png',
-      'assets/images/lineas/linea-supermercados.jpg?v=20261104_02',
-      'assets/images/lineas/linea-domicilio.jpg?v=20261104_01',
-      'assets/images/lineas/linea-exportacion.jpg',
-      'assets/images/lineas/linea-liofilizados.jpg?v=20261104_04',
-      'assets/images/lineas/linea-agricultores.jpg?v=20261201_01',
-      'assets/images/atlas-spritesheet.png?v=20261119_16',
-      'assets/images/atlas-tail.png?v=20261119_16',
-      ...BODEGON_FRUITS.map((f) => f.src)
-    ];
+    const isMobileBoot = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
+    const allAssetUrls = isMobileBoot
+      ? [
+          'assets/images/hero-pedestal-bg.jpg?v=20261031_09',
+          'assets/logos/Sticker Coral.png',
+          ...BODEGON_FRUITS.map((f) => f.src)
+        ]
+      : [
+          'assets/images/hero-pedestal-bg.jpg?v=20261031_09',
+          'assets/logos/Sticker Coral.png',
+          'assets/images/fruits/hoja-1.png',
+          'assets/images/fruits/hoja-2.png',
+          'assets/images/ramas-arbol-frutal.png',
+          'assets/images/caja-fralo-vacia.png?v=20261202_02',
+          'assets/images/caja-fralo-front.png?v=20261202_02',
+          'assets/logos/Logo completo blanco.png',
+          'assets/images/fruits/arbusto-realista.png',
+          'assets/images/fruits/bodegon-platano.png?v=20261104_14',
+          'assets/images/fruits/pilar-aguacate.png',
+          'assets/images/fruits/bodegon-limon.png',
+          'assets/images/fruits/pilar-guayaba.png',
+          'assets/images/fruits/bodegon-aguacate.png',
+          'assets/images/fruits/bodegon-guayaba.png',
+          'assets/images/lineas/linea-supermercados.jpg?v=20261104_02',
+          'assets/images/lineas/linea-domicilio.jpg?v=20261104_01',
+          'assets/images/lineas/linea-exportacion.jpg',
+          'assets/images/lineas/linea-liofilizados.jpg?v=20261104_04',
+          'assets/images/lineas/linea-agricultores.jpg?v=20261201_01',
+          'assets/images/atlas-spritesheet.png?v=20261119_16',
+          'assets/images/atlas-tail.png?v=20261119_16',
+          ...BODEGON_FRUITS.map((f) => f.src)
+        ];
 
     preloadImages(allAssetUrls).then((loadedImages) => {
       startWelcomeAnimation(loadedImages);

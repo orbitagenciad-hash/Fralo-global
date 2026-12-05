@@ -3310,25 +3310,50 @@ main {
 }
 
 @media (max-width: 768px) {
+  /* Opción B móvil: flechas flanqueando la fruta y dock de progreso justo debajo de la fruta */
+  .showcase-inner {
+    padding: 1.8rem 1.25rem 2.2rem;
+    gap: 1.6rem;
+  }
+
+  .showcase-visual-col {
+    min-height: 388px;
+    padding-bottom: 58px;
+  }
+
+  .showcase-stage {
+    height: 330px;
+  }
+
+  .showcase-fruit-hero {
+    width: 255px;
+    height: 315px;
+  }
+
+  .showcase-queue-item {
+    display: none !important;
+  }
+
   .showcase-side-btn {
-    top: auto;
-    bottom: 16px;
-    transform: none;
+    top: 194px;
+    bottom: auto;
+    transform: translateY(-50%);
     width: 44px;
     height: 44px;
     animation: none;
+    z-index: 40;
   }
 
   .btn-side-prev {
-    left: 14px;
+    left: 10px;
   }
 
   .btn-side-next {
-    right: 14px;
+    right: 10px;
   }
 
   .showcase-side-btn:hover {
-    transform: scale(1.08);
+    transform: translateY(-50%) scale(1.06);
   }
 
   .btn-side-prev:hover svg,
@@ -3337,20 +3362,22 @@ main {
   }
 
   .showcase-bottom-dock {
-    bottom: 16px;
-    padding: 0.35rem 0.85rem 0.35rem 0.45rem;
-    gap: 0.85rem;
+    top: 368px;
+    bottom: auto;
+    padding: 0.32rem 0.8rem 0.32rem 0.42rem;
+    gap: 0.75rem;
+    z-index: 38;
   }
 
   .showcase-dock-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 }
 
 @media (max-width: 680px) {
   .section-frutas {
-    padding: 3.5rem 1.25rem 4.5rem;
+    padding: 3.5rem 1.15rem 3.5rem;
   }
 
   .frutas-showcase-card {
@@ -3358,45 +3385,58 @@ main {
   }
 
   .showcase-inner {
-    padding: 2.2rem 1.4rem 5.8rem;
+    padding: 1.65rem 1.15rem 2rem;
+  }
+
+  .showcase-visual-col {
+    min-height: 372px;
+    padding-bottom: 56px;
   }
 
   .showcase-stage {
-    height: 420px;
+    height: 316px;
   }
 
   .showcase-fruit-hero {
-    width: 310px;
-    height: 410px;
+    width: 245px;
+    height: 300px;
+  }
+
+  .showcase-side-btn {
+    top: 184px;
+  }
+
+  .showcase-bottom-dock {
+    top: 350px;
   }
 
   .fruit-hero-img {
-    max-width: 280px;
-    max-height: 380px;
+    max-width: 235px;
+    max-height: 285px;
   }
 
   .fruit-sliced-stage {
-    width: 300px;
-    height: 380px;
-    max-height: 390px;
+    width: 255px;
+    height: 295px;
+    max-height: 300px;
   }
 
   .slice-stack {
-    height: 350px;
-    max-height: 360px;
+    height: 270px;
+    max-height: 280px;
   }
 
   .slice-item {
-    max-height: 90px;
+    max-height: 74px;
   }
 
   .slice-item img {
-    max-width: 270px;
-    max-height: 84px;
+    max-width: 225px;
+    max-height: 70px;
   }
 
   .slice-item-1 img {
-    max-height: 105px;
+    max-height: 86px;
   }
 
   .fruit-sliced-stage .slice-item-1 { transform: translate(0, 0) rotate(0deg); }
@@ -3433,7 +3473,8 @@ main {
   .showcase-side-btn {
     width: 40px;
     height: 40px;
-    bottom: 14px;
+    top: 184px;
+    bottom: auto;
   }
 
   .btn-side-prev {
@@ -3445,7 +3486,8 @@ main {
   }
 
   .showcase-bottom-dock {
-    bottom: 14px;
+    top: 350px;
+    bottom: auto;
     gap: 0.55rem;
     padding: 0.3rem 0.65rem 0.3rem 0.4rem;
   }
@@ -3469,6 +3511,50 @@ main {
 
   .showcase-dot.is-active {
     width: 18px;
+  }
+}
+
+/* ==========================================================================
+   Optimización de memoria GPU para smartphones (evita cierres de Safari iOS)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .global-leaves-viewport,
+  .leaves-layer {
+    transform-style: flat !important;
+  }
+
+  .leaves-far,
+  .leaves-near {
+    display: none !important;
+  }
+
+  .nav-island-container,
+  .showcase-pill,
+  .showcase-header-nav,
+  .showcase-chip,
+  .showcase-side-btn,
+  .showcase-bottom-dock,
+  .showcase-tag-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .bodegon-fruit,
+  .fruit-contact-shadow,
+  .showcase-fruit-hero,
+  .slice-item,
+  .chunk-item,
+  .showcase-story {
+    will-change: auto !important;
+  }
+
+  .bodegon-fruit {
+    filter: drop-shadow(0 6px 8px rgba(10, 16, 46, 0.32)) !important;
+  }
+
+  .slice-item img,
+  .chunk-item img {
+    filter: none !important;
   }
 }
 
