@@ -1072,8 +1072,8 @@ main {
 @media (max-width: 1024px) {
   .showcase-main-stage {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-    margin: 1rem 0;
+    gap: 1.5rem;
+    margin: 0.5rem 0 0.75rem;
   }
 
   .showcase-editorial-col {
@@ -1098,14 +1098,15 @@ main {
   .showcase-scrim--left {
     background: linear-gradient(
       180deg,
-      rgba(210, 226, 252, 0.96) 0%,
-      rgba(214, 229, 252, 0.90) 45%,
-      rgba(220, 233, 253, 0.45) 65%,
-      rgba(224, 236, 254, 0) 82%
+      rgba(212, 227, 252, 0.84) 0%,
+      rgba(216, 230, 252, 0.78) 32%,
+      rgba(220, 233, 253, 0.92) 55%,
+      rgba(224, 236, 254, 0.94) 100%
     );
   }
 
   .showcase-rail-container {
+    order: -1;
     min-width: 0;
     width: 100%;
     max-width: 100%;
@@ -1113,8 +1114,8 @@ main {
   }
 
   .showcase-card {
-    flex: 0 0 200px;
-    height: 290px;
+    flex: 0 0 185px;
+    height: 230px;
   }
 }
 
@@ -1207,14 +1208,14 @@ main {
   }
 
   .showcase-card {
-    flex: 0 0 175px;
-    height: 250px;
+    flex: 0 0 165px;
+    height: 200px;
     border-radius: 16px;
-    padding: 1rem;
+    padding: 0.85rem;
   }
 
   .showcase-card__title {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
   }
 
   .showcase-controls-bar {
