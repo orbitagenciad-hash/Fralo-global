@@ -1881,7 +1881,24 @@
       }
 
       // Esperar 240ms a que la fruta previa haya terminado de salir completamente
-      setTimeout(() => {
+      // y asegurar que la nueva fruta entera ya esté descargada antes de animar su entrada (sin parpadeos)
+      const waitImage = new Promise((resolve) => {
+        const pre = new Image();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          resolve();
+        };
+        pre.onload = finish;
+        pre.onerror = finish;
+        pre.src = fruit.image;
+        if (pre.complete) finish();
+        setTimeout(finish, 1200);
+      });
+      const waitExit = new Promise((resolve) => setTimeout(resolve, 240));
+
+      Promise.all([waitExit, waitImage]).then(() => {
         // Actualizar datos de texto
         if (tagText) tagText.textContent = fruit.tag;
         if (titleEl) titleEl.textContent = fruit.name;
@@ -1895,7 +1912,7 @@
           isSliceExploded = false;
         }
 
-        // Asignar imágenes (ya precargadas en caché de memoria)
+        // Asignar imágenes (la fruta entera ya está en caché para entrar sin parpadeo)
         if (heroImg) {
           heroImg.src = fruit.image;
           heroImg.alt = `${fruit.name} Fralo`;
@@ -1922,8 +1939,15 @@
           infoCol.classList.remove('is-animating');
         }
 
-        // Actualizar la cola de las próximas frutas
+        // Actualizar la cola de las próximas frutas (en escritorio) y precargar solo la siguiente fruta entera en móvil
         updateQueue(currentIndex);
+        if (IS_MOBILE_DEVICE) {
+          const nextFruit = FRUTAS_CATALOG[(currentIndex + 1) % totalFruits];
+          if (nextFruit) {
+            const nextPre = new Image();
+            nextPre.src = nextFruit.image;
+          }
+        }
 
         // A los 1.0s de estar la fruta en pantalla, abrir automáticamente de forma limpia
         scheduleAutoCut(AUTO_CUT_DELAY);
@@ -1932,14 +1956,14 @@
         if (!isAutoplayPaused && isSectionInView && !isUserHovering) {
           scheduleAutoSlide(AUTO_SLIDE_DELAY);
         }
-      }, 240);
 
-      setTimeout(() => {
-        if (heroWrap) {
-          heroWrap.classList.remove('slide-in-right', 'slide-in-left');
-        }
-        isTransitioning = false;
-      }, 650);
+        setTimeout(() => {
+          if (heroWrap) {
+            heroWrap.classList.remove('slide-in-right', 'slide-in-left');
+          }
+          isTransitioning = false;
+        }, 410);
+      });
     }
 
     // Inicializar estado visual inicial
