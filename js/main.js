@@ -8,21 +8,21 @@
 (() => {
   'use strict';
 
-  // Correo destino centralizado para todos los formularios del sitio (cambiar aquí al activar Google Workspace)
-  const FRALO_FORM_EMAIL = 'fraloglobal@gmail.com';
+  // Clave centralizada de Web3Forms para los 4 formularios del sitio (envía a fraloglobal@gmail.com)
+  const FRALO_WEB3FORMS_KEY = '8743e411-eaac-4245-a050-77ca25b0b13a';
 
   window.fraloSendForm = async function fraloSendForm(subject, fields, replyTo) {
     const formData = new FormData();
-    formData.append('_subject', subject);
-    formData.append('_template', 'table');
-    formData.append('_captcha', 'false');
-    if (replyTo) formData.append('_replyto', replyTo);
+    formData.append('access_key', FRALO_WEB3FORMS_KEY);
+    formData.append('subject', subject);
+    formData.append('from_name', 'Fralo Global Web');
+    if (replyTo) formData.append('replyto', replyTo);
 
     Object.entries(fields || {}).forEach(([key, val]) => {
       formData.append(key, val == null ? '' : String(val));
     });
 
-    const res = await fetch(`https://formsubmit.co/ajax/${FRALO_FORM_EMAIL}`, {
+    const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         Accept: 'application/json'
@@ -37,23 +37,13 @@
       data = null;
     }
 
-    if (!res.ok) {
+    if (!res.ok || !data || data.success !== true) {
       const msg = (data && data.message) || `HTTP ${res.status}`;
       console.error('[Fralo Form]', msg);
       throw new Error(msg);
     }
 
-    if (data && (data.success === false || data.success === 'false')) {
-      const msg = String(data.message || '');
-      // Si FormSubmit respondió que acaba de enviar el correo de activación, no es un fallo de red
-      if (/activat/i.test(msg)) {
-        return { success: true, needsActivation: true, message: msg };
-      }
-      console.error('[Fralo Form]', msg);
-      throw new Error(msg || 'Envío rechazado');
-    }
-
-    return data || { success: true };
+    return data;
   };
 
   // Las frutas de la portada organizadas de forma natural según el pedestal de 3 niveles:
