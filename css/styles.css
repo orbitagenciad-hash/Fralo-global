@@ -2068,7 +2068,7 @@ main {
   position: relative;
   width: 100%;
   background-color: #f7f9fd;
-  padding: clamp(4.5rem, 7vw, 7rem) clamp(1.5rem, 4vw, 4rem) clamp(4rem, 6vw, 5.5rem);
+  padding: clamp(4.5rem, 7vw, 7rem) clamp(1.5rem, 4vw, 4rem) clamp(2.8rem, 4.5vw, 4rem);
   z-index: 10;
   overflow: hidden;
 }
