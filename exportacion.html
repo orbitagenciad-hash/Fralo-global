@@ -791,14 +791,14 @@
     </a>
   </aside>
 
-  <script src="js/main.js?v=20261201_05"></script>
+  <script src="js/main.js?v=20261204_01"></script>
   <script>
     (function () {
       const form = document.getElementById('exportProposalForm');
       const confirmBox = document.getElementById('expFormConfirm');
       if (!form || !confirmBox) return;
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const empresa = document.getElementById('expEmpresa').value.trim();
         const contacto = document.getElementById('expContacto').value.trim();
@@ -806,20 +806,61 @@
         const puerto = document.getElementById('expPuerto').value.trim();
         const modalidad = document.getElementById('expModalidad').value.trim();
         const frutas = document.getElementById('expFrutas').value.trim();
+        const correo = document.getElementById('expCorreo').value.trim();
+        const telefono = document.getElementById('expTelefono').value.trim();
+        const mensaje = document.getElementById('expMensaje').value.trim();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Enviando solicitud…</span>';
+        }
 
         const waMsg = encodeURIComponent(
           `Hola Fralo Global, soy ${contacto} de ${empresa} (${puerto}, ${pais} · modalidad ${modalidad}). ` +
           `Deseo cotización de exportación para: ${frutas}.`
         );
 
-        confirmBox.innerHTML =
-          `<strong>¡Solicitud de exportación recibida!</strong> Gracias, ${contacto}. ` +
-          `Hemos registrado tu solicitud para <strong>${empresa}</strong> (${pais}). ` +
-          `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
-          `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
-          `Enviar resumen directo por WhatsApp internacional →</a>`;
-        confirmBox.classList.add('is-visible');
-        form.reset();
+        try {
+          await window.fraloSendForm(
+            `[Fralo · Exportación] Solicitud internacional — ${empresa} (${pais})`,
+            {
+              'Sección': 'Exportación Internacional',
+              'Empresa importadora': empresa,
+              'Nombre de contacto': contacto,
+              'País de destino': pais,
+              'Puerto o aeropuerto': puerto,
+              'Modalidad logística': modalidad,
+              'Frutas y volumen estimado': frutas,
+              'Correo electrónico': correo,
+              'Teléfono / WhatsApp': telefono,
+              'Comentarios adicionales': mensaje || 'Sin observaciones adicionales'
+            },
+            correo
+          );
+
+          confirmBox.innerHTML =
+            `<strong>¡Solicitud de exportación enviada!</strong> Gracias, ${contacto}. ` +
+            `Tu solicitud para <strong>${empresa}</strong> (${pais}) ya llegó a nuestro equipo de exportación. ` +
+            `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+            `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+            `Enviar resumen directo por WhatsApp internacional →</a>`;
+          confirmBox.classList.add('is-visible');
+          form.reset();
+        } catch (err) {
+          confirmBox.innerHTML =
+            `<strong>No pudimos enviar el correo en este momento.</strong> Por favor intenta de nuevo o envíanos tu solicitud por WhatsApp: ` +
+            `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+            `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+            `Enviar solicitud por WhatsApp internacional →</a>`;
+          confirmBox.classList.add('is-visible');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+        }
       });
     })();
   </script>

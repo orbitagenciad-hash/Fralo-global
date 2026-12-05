@@ -800,21 +800,30 @@
     </a>
   </aside>
 
-  <script src="js/main.js?v=20261201_05"></script>
+  <script src="js/main.js?v=20261204_01"></script>
   <script>
     (function () {
       const form = document.getElementById('agriProposalForm');
       const confirmBox = document.getElementById('agriFormConfirm');
       if (!form || !confirmBox) return;
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nombre = document.getElementById('agriNombre').value.trim();
         const finca = document.getElementById('agriFinca').value.trim();
         const departamento = document.getElementById('agriDepartamento').value.trim();
         const municipio = document.getElementById('agriMunicipio').value.trim();
+        const telefono = document.getElementById('agriTelefono').value.trim();
         const frutas = document.getElementById('agriFrutas').value.trim();
         const volumen = document.getElementById('agriVolumen').value.trim();
+        const mensaje = document.getElementById('agriMensaje').value.trim();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Enviando datos…</span>';
+        }
 
         const fincaTxt = finca ? ` de ${finca}` : '';
         const waMsg = encodeURIComponent(
@@ -822,14 +831,43 @@
           `Cultivo ${frutas} con una disponibilidad aproximada de: ${volumen} y quiero trabajar de la mano con ustedes.`
         );
 
-        confirmBox.innerHTML =
-          `<strong>¡Gracias, ${nombre}!</strong> Hemos registrado los datos de tu cultivo en <strong>${municipio}, ${departamento}</strong>. ` +
-          `Nuestro equipo se pondrá en contacto contigo sin afán para conversar. ` +
-          `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
-          `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
-          `Enviar resumen directo por WhatsApp →</a>`;
-        confirmBox.classList.add('is-visible');
-        form.reset();
+        try {
+          await window.fraloSendForm(
+            `[Fralo · Agricultores] Nuevo productor interesado — ${nombre} (${municipio})`,
+            {
+              'Sección': 'Para Agricultores / Proveedores',
+              'Nombre y apellido': nombre,
+              'Finca / Asociación': finca || 'No especificada',
+              'Departamento': departamento,
+              'Municipio o vereda': municipio,
+              'Teléfono o WhatsApp': telefono,
+              'Frutas que cultiva': frutas,
+              'Volumen y frecuencia de cosecha': volumen,
+              'Detalles del cultivo': mensaje || 'Sin observaciones adicionales'
+            }
+          );
+
+          confirmBox.innerHTML =
+            `<strong>¡Gracias, ${nombre}!</strong> Ya enviamos los datos de tu cultivo en <strong>${municipio}, ${departamento}</strong> a nuestro equipo. ` +
+            `Nos pondremos en contacto contigo sin afán para conversar. ` +
+            `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+            `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+            `Enviar resumen directo por WhatsApp →</a>`;
+          confirmBox.classList.add('is-visible');
+          form.reset();
+        } catch (err) {
+          confirmBox.innerHTML =
+            `<strong>No pudimos enviar el formulario en este momento.</strong> Por favor intenta nuevamente o escríbenos directo por WhatsApp: ` +
+            `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+            `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+            `Enviar datos por WhatsApp →</a>`;
+          confirmBox.classList.add('is-visible');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+        }
       });
     })();
   </script>

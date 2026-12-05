@@ -8,6 +8,34 @@
 (() => {
   'use strict';
 
+  // Correo destino centralizado para todos los formularios del sitio (cambiar aquí al activar Google Workspace)
+  const FRALO_FORM_EMAIL = 'fraloglobal@gmail.com';
+
+  window.fraloSendForm = async function fraloSendForm(subject, fields, replyTo) {
+    const body = Object.assign(
+      {
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false'
+      },
+      fields || {}
+    );
+    if (replyTo) body._replyto = replyTo;
+
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FRALO_FORM_EMAIL)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data && data.success === 'false') throw new Error(data.message || 'Envío rechazado');
+    return data;
+  };
+
   // Las frutas de la portada organizadas de forma natural según el pedestal de 3 niveles:
   // - Escalón más bajo (base ancha inferior): Piña, Sandía, Papaya y Plátanos
   // - Escalón del medio (cilindro intermedio derecho): Melón y Mango
@@ -2801,15 +2829,41 @@
     const boletinForm = document.getElementById('boletinForm');
     const boletinMsg = document.getElementById('boletinMsg');
     if (boletinForm && boletinMsg) {
-      boletinForm.addEventListener('submit', (e) => {
+      boletinForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const emailInput = document.getElementById('boletinEmail');
-        if (emailInput && emailInput.value) {
+        const submitBtn = boletinForm.querySelector('button[type="submit"]');
+        const email = emailInput ? emailInput.value.trim() : '';
+        if (!email) return;
+
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Enviando…</span>';
+        }
+
+        try {
+          await window.fraloSendForm(
+            'Fralo Global · Nueva suscripción al Boletín',
+            {
+              'Tipo de solicitud': 'Suscripción al Boletín Informativo',
+              'Correo electrónico': email,
+              'Página de origen': window.location.href
+            },
+            email
+          );
           boletinMsg.innerHTML = '<span class="boletin-success">🌿 ¡Gracias por suscribirte! Te mantendremos informado de novedades y cosechas.</span>';
           emailInput.value = '';
+        } catch (err) {
+          boletinMsg.innerHTML = '<span class="boletin-success" style="color:#b4432a;">No pudimos enviar tu suscripción en este momento. Intenta nuevamente o escríbenos por WhatsApp.</span>';
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
           setTimeout(() => {
             boletinMsg.innerHTML = '';
-          }, 6000);
+          }, 7000);
         }
       });
     }

@@ -843,7 +843,7 @@
     </a>
   </aside>
 
-  <script src="js/main.js?v=20261201_05"></script>
+  <script src="js/main.js?v=20261204_01"></script>
   <script>
     (function () {
       const FRUITS_B2B = {
@@ -973,26 +973,66 @@
       const confirmBox = document.getElementById('b2bFormConfirm');
       if (!form || !confirmBox) return;
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const empresa = document.getElementById('b2bEmpresa').value.trim();
         const contacto = document.getElementById('b2bContacto').value.trim();
         const departamento = document.getElementById('b2bDepartamento').value.trim();
         const ciudad = document.getElementById('b2bCiudad').value.trim();
         const puntos = document.getElementById('b2bPuntos').value.trim();
+        const correo = document.getElementById('b2bCorreo').value.trim();
+        const telefono = document.getElementById('b2bTelefono').value.trim();
+        const mensaje = document.getElementById('b2bMensaje').value.trim();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Enviando solicitud…</span>';
+        }
 
         const waMsg = encodeURIComponent(
           `Hola Fralo Global, soy ${contacto} de ${empresa} (${ciudad}, ${departamento} · ${puntos} puntos de venta) y deseo solicitar una propuesta comercial.`
         );
 
-        confirmBox.innerHTML =
-          `<strong>¡Solicitud recibida con éxito!</strong> Gracias, ${contacto}. ` +
-          `Hemos registrado tu solicitud comercial para <strong>${empresa}</strong> y nuestro equipo se pondrá en contacto contigo muy pronto. ` +
-          `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
-          `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
-          `Enviar resumen directo por WhatsApp comercial →</a>`;
-        confirmBox.classList.add('is-visible');
-        form.reset();
+        try {
+          await window.fraloSendForm(
+            `[Fralo · Supermercados] Solicitud comercial — ${empresa}`,
+            {
+              'Sección': 'Almacenes de Cadena y Supermercados (B2B)',
+              'Empresa / Cadena': empresa,
+              'Nombre de contacto': contacto,
+              'Departamento': departamento,
+              'Ciudad': ciudad,
+              'Puntos de venta': puntos,
+              'Correo electrónico': correo,
+              'Teléfono / WhatsApp': telefono,
+              'Mensaje / Requerimientos': mensaje || 'Sin observaciones adicionales'
+            },
+            correo
+          );
+
+          confirmBox.innerHTML =
+            `<strong>¡Solicitud enviada con éxito!</strong> Gracias, ${contacto}. ` +
+            `Tu solicitud comercial para <strong>${empresa}</strong> ya llegó a nuestro equipo y nos pondremos en contacto contigo muy pronto. ` +
+            `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+            `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+            `Enviar resumen directo por WhatsApp comercial →</a>`;
+          confirmBox.classList.add('is-visible');
+          form.reset();
+        } catch (err) {
+          confirmBox.innerHTML =
+            `<strong>No pudimos enviar el correo en este momento.</strong> Por favor intenta de nuevo o envíanos tu solicitud directamente por WhatsApp: ` +
+            `<br><a href="https://wa.me/573126673737?text=${waMsg}" target="_blank" rel="noopener noreferrer" ` +
+            `style="display:inline-block;margin-top:0.55rem;font-weight:700;color:#14532d;text-decoration:underline;">` +
+            `Enviar solicitud por WhatsApp comercial →</a>`;
+          confirmBox.classList.add('is-visible');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+        }
       });
     })();
   </script>
