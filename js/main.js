@@ -12,28 +12,48 @@
   const FRALO_FORM_EMAIL = 'fraloglobal@gmail.com';
 
   window.fraloSendForm = async function fraloSendForm(subject, fields, replyTo) {
-    const body = Object.assign(
-      {
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false'
-      },
-      fields || {}
-    );
-    if (replyTo) body._replyto = replyTo;
+    const formData = new FormData();
+    formData.append('_subject', subject);
+    formData.append('_template', 'table');
+    formData.append('_captcha', 'false');
+    if (replyTo) formData.append('_replyto', replyTo);
 
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FRALO_FORM_EMAIL)}`, {
+    Object.entries(fields || {}).forEach(([key, val]) => {
+      formData.append(key, val == null ? '' : String(val));
+    });
+
+    const res = await fetch(`https://formsubmit.co/ajax/${FRALO_FORM_EMAIL}`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json'
       },
-      body: JSON.stringify(body)
+      body: formData
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data && data.success === 'false') throw new Error(data.message || 'Envío rechazado');
-    return data;
+
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {
+      data = null;
+    }
+
+    if (!res.ok) {
+      const msg = (data && data.message) || `HTTP ${res.status}`;
+      console.error('[Fralo Form]', msg);
+      throw new Error(msg);
+    }
+
+    if (data && (data.success === false || data.success === 'false')) {
+      const msg = String(data.message || '');
+      // Si FormSubmit respondió que acaba de enviar el correo de activación, no es un fallo de red
+      if (/activat/i.test(msg)) {
+        return { success: true, needsActivation: true, message: msg };
+      }
+      console.error('[Fralo Form]', msg);
+      throw new Error(msg || 'Envío rechazado');
+    }
+
+    return data || { success: true };
   };
 
   // Las frutas de la portada organizadas de forma natural según el pedestal de 3 niveles:
