@@ -1819,6 +1819,7 @@
     }
 
     function updateQueue(idx) {
+      if (IS_MOBILE_DEVICE) return;
       const next1 = (idx + 1) % totalFruits;
       const next2 = (idx + 2) % totalFruits;
       if (queueImg1) {

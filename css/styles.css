@@ -3519,8 +3519,14 @@ main {
    ========================================================================== */
 @media (max-width: 960px) {
   .global-leaves-viewport,
-  .leaves-layer {
+  .leaves-layer,
+  .slice-stack {
     transform-style: flat !important;
+  }
+
+  .showcase-stage,
+  .fruit-sliced-stage {
+    perspective: none !important;
   }
 
   .leaves-far,
@@ -3544,17 +3550,39 @@ main {
   .showcase-fruit-hero,
   .slice-item,
   .chunk-item,
+  .slice-item img,
+  .chunk-item img,
   .showcase-story {
     will-change: auto !important;
   }
 
-  .bodegon-fruit {
-    filter: drop-shadow(0 6px 8px rgba(10, 16, 46, 0.32)) !important;
+  .showcase-fruit-hero,
+  .showcase-fruit-hero.slide-out-left,
+  .showcase-fruit-hero.slide-out-right,
+  .showcase-fruit-hero.slide-in-right,
+  .showcase-fruit-hero.slide-in-left {
+    filter: none !important;
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease !important;
   }
 
+  .fruit-ambient-glow,
+  .fruit-contact-shadow,
+  .showcase-fruit-hero.is-sliced .fruit-contact-shadow,
+  .fruit-hero-img,
+  .slice-item,
+  .chunk-item,
   .slice-item img,
   .chunk-item img {
     filter: none !important;
+  }
+
+  .fruit-hero-img,
+  .showcase-fruit-hero.is-sliced .chunk-item img {
+    animation: none !important;
+  }
+
+  .bodegon-fruit {
+    filter: drop-shadow(0 6px 8px rgba(10, 16, 46, 0.32)) !important;
   }
 }
 
